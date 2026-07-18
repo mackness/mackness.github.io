@@ -40,6 +40,7 @@ build/
 *.aux
 *.out
 .log
+.mcp.json
 
 # general
 *.class
