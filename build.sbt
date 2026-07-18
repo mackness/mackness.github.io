@@ -1,7 +1,7 @@
 lazy val site = (project in file("."))
   .settings(
     name := "site",
-    scalaVersion := "2.13.13",
+    scalaVersion := "2.13.18",
     jsEnv := new org.scalajs.jsenv.jsdomnodejs.JSDOMNodeJSEnv(),
     scalaJSUseMainModuleInitializer := true,
     libraryDependencies ++= List(

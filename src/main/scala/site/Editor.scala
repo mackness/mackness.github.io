@@ -54,14 +54,20 @@ object Editor {
       <span class="ed-tabfill"></span>
     </div>
 
-  /** The statusline (mini.statusline-style segments). */
-  def statusline(path: String): scala.xml.Node =
+  /** The statusline (mini.statusline-style segments). The path is split into a
+    * directory prefix and the filename so CSS can drop the prefix on narrow
+    * screens — the filename must never be the part that gets ellipsized. */
+  def statusline(path: String): scala.xml.Node = {
+    val cut = path.lastIndexOf('/')
+    val dir = if (cut >= 0) path.substring(0, cut + 1) else ""
+    val file = if (cut >= 0) path.substring(cut + 1) else path
     <div class="ed-statusline">
       <span class="ed-stl-mode">Normal</span>
       <span class="ed-stl-branch">main</span>
-      <span class="ed-stl-path">{path}</span>
+      <span class="ed-stl-path"><span class="ed-stl-dir">{dir}</span><span class="ed-stl-file">{file}</span></span>
       <span class="ed-stl-spacer"></span>
     </div>
+  }
 
   /** The command line below the statusline. */
   def cmdline(msg: String, cls: String = ""): scala.xml.Node =

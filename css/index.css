@@ -101,18 +101,22 @@ a { color: inherit; text-decoration: none; }
     white-space: nowrap;
 }
 
-/* Active buffer, shown in its unsaved/modified state (barbar BufferCurrentMod):
-   the rectangular tab keeps the editor background; only the filename color and
-   the close × → gold dot change. */
+/* Active buffer (barbar BufferCurrent): the rectangular tab keeps the editor
+   background. The tab shows the SAVED state by default (plain fg filename, no
+   dot); the unsaved/modified look (BufferCurrentMod: gold filename + gold dot)
+   is scoped to the page-load typing animation via `.ed-typing` on the root. */
 .ed-tab-active { background: var(--bg); }
 
-.ed-tab-name { color: var(--yellow-orange); letter-spacing: 0.01em; }
+.ed-tab-name { color: var(--fg); letter-spacing: 0.01em; }
+.ed-typing .ed-tab-name { color: var(--yellow-orange); }
 
 .ed-tab-mod {
     margin-left: 0.5ch;
     font-size: 0.8em;
     color: var(--yellow-orange);
+    display: none;
 }
+.ed-typing .ed-tab-mod { display: inline; }
 
 .ed-tabfill {
     flex: 1 1 auto;
@@ -302,15 +306,31 @@ a { color: inherit; text-decoration: none; }
     padding: 0 1.1ch;
 }
 
-/* Mode = green accent block (Normal mode) */
-.ed-stl-mode   { background: var(--stl-mode); color: var(--stl-mode-fg); font-weight: 700; }
+/* Mode = green accent block (Normal mode); soft color flip on mode change. */
+.ed-stl-mode   { background: var(--stl-mode); color: var(--stl-mode-fg); font-weight: 700;
+                 transition: background-color .18s ease, color .18s ease; }
+
+/* Insert-mode accent while the page-load typing animation runs (reuses --blue). */
+.ed-typing .ed-stl-mode { background: var(--blue); color: var(--stl-mode-fg); }
+
+/* [+] modified flag on the path while typing — pure CSS, no markup hook. */
+.ed-typing .ed-stl-path::after {
+    content: "[+]";
+    color: var(--yellow-orange);
+    margin-left: .4ch;
+    flex: none; /* never let the modified flag be the part that's clipped */
+}
 
 /* Git branch = LeftDark */
 .ed-stl-branch { background: var(--stl-dark); color: var(--fg); }
 
-/* Filename = LeftMid, extending across the rest of the bar */
+/* Path = LeftMid, extending across the rest of the bar. It's a flex row
+   (via `.ed-statusline > span`): the directory prefix shrinks/ellipsizes, the
+   filename never shrinks — so the file name is never the part that gets cut. */
 .ed-stl-path   { background: var(--stl-mid); color: var(--fg);
-                 flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+                 flex: 0 1 auto; overflow: hidden; min-width: 0; }
+.ed-stl-dir    { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ed-stl-file   { flex: none; white-space: nowrap; }
 .ed-stl-spacer { background: var(--stl-mid); flex: 1 1 auto; padding: 0; }
 
 /* ── Command line ─────────────────────────────────────────────────────── */
@@ -325,6 +345,29 @@ a { color: inherit; text-decoration: none; }
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+/* ── Page-load typing animation: blinking block cursor ────────────────── */
+
+.ed-cursor {
+    display: inline-block;
+    width: .6ch;
+    height: 1.05em;
+    background: var(--fg);
+    vertical-align: text-bottom;
+    margin: 0 1px;
+    animation: ed-cursor-blink 1s steps(1) infinite;
+}
+
+.ed:not(.ed-typing) .ed-cursor { display: none; }
+
+@keyframes ed-cursor-blink {
+    0%, 50%      { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ed-cursor { animation: none; display: none; }
 }
 
 /* ── Scrollbars ───────────────────────────────────────────────────────── */
@@ -357,6 +400,10 @@ a { color: inherit; text-decoration: none; }
     .ed-lines-mobile { display: flex; }
     .ed-cmdline-desktop { display: none; }
     .ed-cmdline-mobile { display: block; }
+
+    /* On phones show just the filename — the long directory prefix is what
+       forced the name to clip. */
+    .ed-stl-dir { display: none; }
 }
 
 @media screen and (max-width: 520px) {
