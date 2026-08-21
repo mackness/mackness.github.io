@@ -2,20 +2,20 @@
 
 % \documentstyle{resume}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Copyright (C) 2010 by Trey Hunner
-%
-% Copying and distribution of this file, with or without modification,
-% are permitted in any medium without royalty provided the copyright
-% notice and this notice are preserved.  This file is offered as-is,
-% without any warranty.
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 \ProvidesClass{resume}[2010/07/10 v0.9 Resume class]
 
 \LoadClass[11pt,letterpaper]{article}
 
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{sourcesanspro} % Source Sans Pro: body text
+\usepackage{PlayfairDisplay}       % display serif: name + section headings
+% the body sans package overwrites \rmdefault as well as \sfdefault, so pin Playfair back to
+% \rmfamily explicitly. Without this, headings silently render in the body font.
+\renewcommand*{\rmdefault}{\playfairfamily}
+% sourcesans sets \sfdefault but never points \familydefault at it (unlike
+% inter/carlito), so body text falls back to Playfair without this line.
+\renewcommand*{\familydefault}{\sfdefault}
+\frenchspacing                     % equal word/sentence spacing (modern convention)
 \usepackage[parfill]{parskip}       % Do not indent paragraphs
 \usepackage{array}                  % required for boldface tabular columns
 \usepackage{ifthen}
@@ -58,7 +58,7 @@
 % \printname is used to print the name as a page header
 \def \printname {
   \begingroup
-    \centerline{\textbf{\MakeUppercase{\namesize\@name}}}
+    \centerline{\rmfamily\bfseries\namesize\@name}
   \endgroup
   \par
   \nameskip
@@ -81,7 +81,7 @@
 % Used to create large resume section
 \newenvironment{rSection}[1]{
   \sectionskip
-  \textbf{\MakeUppercase{#1}}
+  {\rmfamily\large #1}
   \sectionlineskip
   \hrule
   \begin{list}{}{

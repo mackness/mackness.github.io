@@ -26,7 +26,7 @@
 
 \begin{rSection}{Professional Summary}
 
-{Versatile full-stack software engineer with over 10 years of experience shipping products to millions of users, working effectively across a wide range of domains and ecosystems including Scala, Rust, TypeScript, and Java.}
+{Full-stack software engineer with 10+ years shipping products used by millions. Currently building the RPC frameworks teams use to construct high-concurrency services on the JVM and Node.}
 
 \end{rSection}
 
@@ -36,18 +36,24 @@
 
 \begin{rSection}{Work Experience}
 
-\textbf{Staff Software Engineer} \hfill September 2025 --- Present \\
+\textbf{Staff Software Engineer} \hfill August 2026 --- Present \\
+Intuit Credit Karma (Backend Frameworks Team) \hfill \textit{Culver City, CA}
+\begin{itemize}
+    \item Cut major version framework upgrades for Scala and TypeScript services from 40+ engineer-hours to under 10 by building an agentic system that autonomously fixes breaking changes, monitors CI, and opens review ready PRs for teams across the company.
+\end{itemize}
+
+\textbf{Senior Software Engineer II} \hfill September 2025 --- August 2026 \\
 Credit Karma (Backend Frameworks Team) \hfill \textit{Culver City, CA}
 \begin{itemize}
-    \item Cut major-version upgrades of Talon's Scala and TypeScript services from 40+ engineer-hours to under 10 by building an agentic upgrade system that autonomously fixes breaking changes, monitors CI, and opens review-ready PRs for teams across the company.
+    \item Led the design and build of auto recovery, a framework feature that eliminates service restarts during DR cutover, reducing failover time from 3 hours to 1 hour.
 \end{itemize}
 
 \textbf{Senior Software Engineer} \hfill August 2022 --- September 2025 \\
 Credit Karma (Backend Frameworks Team) \hfill \textit{Culver City, CA}
 \begin{itemize}
-    \item Led the 0-to-1 implementation of a set of platform features that cut failover time to the site's secondary DR region from 3 hours to 1 hour.
     \item Designed and built endpoint readiness, a feature that probes a service's RPC endpoints with synthetic requests during the readiness phase, preventing instances from receiving production traffic before their endpoints are verified healthy.
     \item Made releases of the team's core products faster and more predictable by leading the redesign of the publishing workflow for our internal Scala and TypeScript libraries.
+    \item Prototyped an ETL pipeline that replicated customer data from Spanner into BigQuery, helping unblock the migration from Postgres to Spanner.
 \end{itemize}
 
 \textbf{Software Engineer IV} \hfill January 2021 --- August 2022 \\
@@ -88,9 +94,9 @@ Whalerock Industries \hfill \textit{Westwood, CA}
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Skills}
 
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
-Programming Languages & Scala (Proficient), TypeScript (Proficient), Rust (Familiar), Python (Familiar) \\
-Technologies & Finagle, Akka, Alpakka, React, MySQL, Spanner, REST, GraphQL, Apache Thrift, gRPC
+\begin{tabular}{ @{} >{\bfseries}l @{\hspace{3ex}} >{\raggedright\arraybackslash}p{0.70\linewidth} @{} }
+    Programming Languages & Scala (Proficient), TypeScript (Proficient), Java (Familiar), Rust (Familiar), Python (Familiar) \\
+    Technologies & Postgres, Spanner, MySQL, Kafka, Google Pub/Sub, Google CDC, Google Secret Manager, HashiCorp Vault, Consul, Grafana, New Relic, REST, GraphQL, Apache Thrift, gRPC
 \end{tabular}\\
 
 \end{rSection}
