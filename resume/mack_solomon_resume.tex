@@ -46,13 +46,14 @@ Intuit Credit Karma (Backend Frameworks Team) \hfill \textit{Culver City, CA}
 Credit Karma (Backend Frameworks Team) \hfill \textit{Culver City, CA}
 \begin{itemize}
     \item Led the design and build of auto recovery, a framework feature that eliminates service restarts during DR cutover, reducing failover time from 3 hours to 1 hour.
+    \item Conducted customer interviews with key stakeholders across the product engineering org to collect feeedback and improve the framework team's core products.
 \end{itemize}
 
 \textbf{Senior Software Engineer} \hfill August 2022 --- September 2025 \\
 Credit Karma (Backend Frameworks Team) \hfill \textit{Culver City, CA}
 \begin{itemize}
-    \item Designed and built endpoint readiness, a feature that probes a service's RPC endpoints with synthetic requests during the readiness phase, preventing instances from receiving production traffic before their endpoints are verified healthy.
-    \item Made releases of the team's core products faster and more predictable by leading the redesign of the publishing workflow for our internal Scala and TypeScript libraries.
+    \item Led the design and development of endpoint readiness in collaboration with several platform teams. The feature sends synthetic requests to a Thrift RPC service's endpoints during startup, making services more resilient by confirming that every platform dependency works and each endpoint returns the expected result before real user traffic arrives.
+    \item Led the redesign of the publishing workflow for our internal Scala and TypeScript frameworks, replacing hours of manual checks and babysitting per release with fully automated releases that publish every Monday morning.
     \item Prototyped an ETL pipeline that replicated customer data from Spanner into BigQuery, helping unblock the migration from Postgres to Spanner.
 \end{itemize}
 
