@@ -39,7 +39,7 @@ object Site {
 
   private def now: scala.xml.Node =
     <div class="section-content">
-      <p>I'm a staff software engineer with over ten years of experience across the stack, from React frontends to the TypeScript and Node.js frameworks that more than 300 production services at <a href="https://www.creditkarma.com">Credit Karma</a> are built on.</p>
+      <p>I'm a staff software engineer with over ten years of experience across the stack, from React frontends to the JVM and Node.js frameworks that more than 300 production services at <a href="https://www.creditkarma.com">Credit Karma</a> are built on.</p>
       <p>In my free time I like to get outside: skiing, surfing (not well), and endurance sports like triathlon and running.</p>
     </div>
 
