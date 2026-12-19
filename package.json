@@ -1,0 +1,16 @@
+{
+    "private": true,
+    "version": "0.0.0",
+    "dependencies": {
+        "jsdom": "^21.1.0"
+    },
+    "scripts": {
+        "dev": "concurrently -k -n sbt,web -c blue,green \"sbt ~fastOptJS\" \"browser-sync start --config bs-config.js\"",
+        "resume": "cd resume && PATH=/Library/TeX/texbin:$PATH pdflatex -interaction=nonstopmode -halt-on-error mack_solomon_resume.tex",
+        "resume:watch": "node resume/watch.js"
+    },
+    "devDependencies": {
+        "browser-sync": "^3.0.4",
+        "concurrently": "^10.0.0"
+    }
+}

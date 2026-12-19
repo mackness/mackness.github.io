@@ -1,0 +1,155 @@
+/* A quiet, typographic page: one typeface, a dark neutral background, dim
+   labels in a left column with content on the right, and plenty of space.
+   The accent colour is reserved for links. */
+
+:root {
+    --bg:     #161616;
+    --fg:     #c9c9c9;
+    --dim:    #8a8a8a;  /* labels and secondary lines */
+    --accent: #6cc5c0;  /* links only */
+
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+            Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* Vertical rhythm. Everything sits on a 7px unit: body text is 17px on a
+       28px line (4 units), small text is 14px on a 21px line (3 units), and
+       every vertical gap is a whole number of units. */
+    --u:          0.4375rem;            /*  7px */
+    --line:       calc(var(--u) * 4);   /* 28px */
+    --line-small: calc(var(--u) * 3);   /* 21px */
+
+    --fz:       1.0625rem;  /* 17px */
+    --fz-small: 0.875rem;   /* 14px */
+
+    --label-col: 16rem;
+    --gap:       3rem;
+    --measure:       36rem;  /* about 70 characters of body text */
+    --measure-small: 32rem;  /* keeps 14px lines from running too long */
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: var(--fz);
+    font-weight: 400;
+    line-height: var(--line);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; font: inherit; }
+ol, ul { list-style: none; }
+
+a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+a:hover { color: var(--fg); }
+
+::selection { background: #3a3a3a; }
+
+/* ── Page ─────────────────────────────────────────────────────────────── */
+
+.page {
+    max-width: calc(var(--label-col) + var(--gap) + var(--measure) + 4rem);
+    margin: 0 auto;
+    padding: calc(var(--line) * 2) 2rem calc(var(--line) * 5);
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+/* 9 units tall: the name and title beside it total 7, so centring leaves a
+   whole unit above and below and the text stays on the grid. */
+.photo {
+    flex: none;
+    width: calc(var(--u) * 9);
+    height: calc(var(--u) * 9);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.page-header .title {
+    color: var(--dim);
+    font-size: var(--fz-small);
+    line-height: var(--line-small);
+}
+
+/* ── Sections: dim label left, content right ──────────────────────────── */
+
+.section {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, var(--measure));
+    column-gap: var(--gap);
+    margin-top: calc(var(--line) * 4);
+}
+
+/* Role groups sit closer together than the page's main sections, so the
+   timeline reads as one run. */
+.timeline > .role + .role { margin-top: calc(var(--line) * 3); }
+
+.section-label { color: var(--dim); }
+
+.section-content p + p { margin-top: calc(var(--u) * 2); }
+
+/* ── Timeline ─────────────────────────────────────────────────────────── */
+
+.role .section-label span { display: block; }
+
+.role-title,
+.role-team {
+    font-size: var(--fz-small);
+    line-height: var(--line-small);
+}
+
+.milestone + .milestone { margin-top: var(--line); }
+
+.milestone-detail {
+    max-width: var(--measure-small);
+    color: var(--dim);
+    font-size: var(--fz-small);
+    line-height: var(--line-small);
+}
+
+/* The metric leads the secondary line in the body colour, so the number
+   stands out from the dim summary without a second accent. */
+.milestone-metric { color: var(--fg); }
+.milestone-metric::after {
+    content: "\00a0\00b7\0020";
+    color: var(--dim);
+}
+
+/* ── Narrow screens: one column, label above content ──────────────────── */
+
+@media screen and (max-width: 720px) {
+    .page { padding: calc(var(--line) * 2) 1.25rem calc(var(--line) * 3); }
+
+    .section {
+        display: block;
+        margin-top: calc(var(--line) * 3);
+    }
+
+    .timeline > .role + .role { margin-top: calc(var(--line) * 2); }
+
+    .section-label { margin-bottom: calc(var(--u) * 2); }
+
+    /* The period keeps its own line; title and team share the next one. The
+       label takes the small line height so that shared line (and its wrap)
+       is 3 units tall; the period, a block, keeps its own 4-unit line. */
+    .role .section-label { line-height: var(--line-small); }
+    .role-period { line-height: var(--line); }
+    .role .section-label .role-title,
+    .role .section-label .role-team { display: inline; }
+    .role-team::before { content: "\0020\00b7\0020"; }
+}

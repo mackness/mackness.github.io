@@ -1,0 +1,110 @@
+\documentclass{resume} % Use the custom resume.cls style
+
+\usepackage[left=0.4 in,top=0.4in,right=0.4 in,bottom=0.4in]{geometry} % Document margins
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}} 
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+
+%----------------------------------------------------------------------------------------
+% Contact Information
+%----------------------------------------------------------------------------------------
+
+\name{Mack Solomon} % Your name
+\address{+1 (310) 405-1257 \\ 
+    Los Angeles, California, US \\
+    \href{mailto:macksol@gmail.com}{macksol@gmail.com}
+} 
+\address{\href{https://github.com/mackness}{github.com/mackness} \\
+    \href{https://www.linkedin.com/in/macksolomon}{linkedin.com/in/macksolomon} \\
+    \href{https://mackness.github.io/}{mackness.github.io}
+} 
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+% Professional Summary
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Professional Summary}
+
+{I'm a staff software engineer with over ten years of experience across the stack, from React frontends to the JVM and Node.js frameworks that more than 300 production services are built on. Nobody is required to use what I build, so I spend as much time listening to the engineers who depend on it as I do designing for them. Lately my focus has been agentic AI systems that automate large-scale code migrations across those same services.}
+
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+% Work Experience
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Work Experience}
+
+\textbf{Staff Software Engineer} \hfill August 2026 --- Present \\
+Intuit Credit Karma (Backend Frameworks Team) \hfill \textit{Culver City, CA}
+\begin{itemize}
+    \item Built a custom agent harness that automates major version framework upgrades for Scala and TypeScript services across the company. It fixes breaking changes, monitors CI, and opens review-ready PRs autonomously, cutting each upgrade from 40+ engineer-hours to under 10.
+\end{itemize}
+
+\textbf{Senior Software Engineer II} \hfill September 2025 --- August 2026 \\
+Credit Karma (Backend Frameworks Team) \hfill \textit{Culver City, CA}
+\begin{itemize}
+    \item Led the design and build of auto recovery, a suite of framework capabilities that eliminate service restarts during DR cutover across all 300+ of the company's backend services, reducing failover time from 3 hours to 1 hour.
+    \item Conducted customer interviews with key stakeholders across the product engineering org to collect feeedback and improve the framework team's core products.
+\end{itemize}
+
+\textbf{Senior Software Engineer} \hfill August 2022 --- September 2025 \\
+Credit Karma (Backend Frameworks Team) \hfill \textit{Culver City, CA}
+\begin{itemize}
+    \item Led the design and development of endpoint readiness in collaboration with several platform teams. The feature sends synthetic requests to a Thrift RPC service's endpoints during startup, making services more resilient by confirming that every platform dependency works and each endpoint returns the expected result before real user traffic arrives.
+    \item Led the redesign of the publishing workflow for our internal Scala and TypeScript frameworks, replacing hours of manual checks and babysitting per release with fully automated releases that publish every Monday morning.
+    \item Partnered with the architecture team to build a proof-of-concept ETL pipeline in a test environment that used Google CDC to replicate customer data from Spanner into BigQuery in real time. The prototype helped unblock the migration from Postgres to Spanner.
+\end{itemize}
+
+\textbf{Software Engineer IV} \hfill January 2021 --- August 2022 \\
+Credit Karma (Auto Loans Team) \hfill \textit{Culver City, CA}
+\begin{itemize}
+    \item Partnered with product and design to take an auto financing marketplace from 0 to 1, helping Credit Karma members find high-quality financing and generating millions annually for the business.
+    \item Worked across the stack on a feature that pre-filled 80\% of application forms significantly reducing friction and making it easier for Credit Karma members to apply for auto refinancing products.
+    \item Proactively identified and fixed a number of performance issues including one that reduced median request latency by 100ms on a critical revenue-generating surface.
+\end{itemize}
+    
+\textbf{Software Engineer III} \hfill April 2019 --- January 2021 \\
+Credit Karma (Auto Loans Team) \hfill \textit{Culver City, CA}
+\begin{itemize}
+    \item Proactively picked up tasks to improve the team's velocity and developer experience such as adding automatic code formatting and linting for the team's React + TypeScript code base.
+    \item Configured complex multivariate experiments in our auto insurance marketplace for a number of features, allowing us to learn and iterate at a fast pace.
+\end{itemize}
+
+\textbf{Senior Frontend Engineer} \hfill July 2016 --- April 2019 \\
+eHarmony \hfill \textit{Westwood, CA}
+\begin{itemize}
+    \item Introduced SSR for React applications at eHarmony, reducing LCP (Largest Contentful Paint) timing across all web surfaces.
+    \item Introduced a component-centric code splitting pattern to reduce initial JavaScript payload size further improving the LCP metric across web surfaces.
+    \item Implemented the foundations of a design system which provided an opinionated framework for building new UI elements, improving consistency and velocity.
+\end{itemize}
+
+\textbf{Frontend Engineer} \hfill Aug 2014 --- July 2016 \\
+Whalerock Industries \hfill \textit{Westwood, CA}
+\begin{itemize}
+    \item Collaborated with the design team to develop high-quality responsive interfaces for personalities in the entertainment industry such as Howard Stern.
+    \item Converted wireframes into high quality functional prototypes presented to clients before starting the development phase.
+    \item Contributed features to an internal Django based CMS used by the editorial team to produce and organize content for various web properties.
+\end{itemize}
+
+\end{rSection} 
+
+%----------------------------------------------------------------------------------------
+% Skills
+%----------------------------------------------------------------------------------------
+\begin{rSection}{Skills}
+
+\begin{tabular}{ @{} >{\bfseries}l @{\hspace{3ex}} >{\raggedright\arraybackslash}p{0.70\linewidth} @{} }
+    Languages      & Scala, TypeScript, JavaScript, Java, Rust, Python \\
+    Backend        & JVM, Node.js, Apache Thrift, gRPC, REST, GraphQL, Kafka, Google Pub/Sub \\
+    Data           & Spanner, Postgres, MySQL, BigQuery, Google CDC \\
+    Infrastructure & Consul, HashiCorp Vault, Google Secret Manager, Google Cloud Key Management, Grafana, New Relic \\
+    Build \& CI    & sbt, Gradle, npm, Nx, GitHub Actions, CircleCI \\
+    Frameworks     & Finagle, Akka Streams, Spring Boot, Express, Hapi, React \\
+    AI             & Claude Code, Codex, Jev (TypeSafe AI), Agent Harness Development
+\end{tabular}\\
+
+\end{rSection}
+
+\end{document}
